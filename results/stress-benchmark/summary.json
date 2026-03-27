@@ -1,4 +1,4 @@
-{
+﻿{
   "config": {
     "emergency_penalty_per_mw": 1000.0,
     "lambda_grid": [
@@ -19,8 +19,8 @@
     "max_validation_records": 96,
     "miscoverage_alpha": 0.1,
     "operational_risk_alpha": 0.05,
-    "output_path": "C:\\Users\\user\\CascadeProjects\\Operation Arctic Sun\\trustworthy-dispatch-under-shift\\next-paper\\results\\stress-prototype\\summary.json",
-    "processed_root": "C:\\Users\\user\\CascadeProjects\\Operation Arctic Sun\\trustworthy-dispatch-under-shift\\archive\\2026-03-24\\data\\rts-gmlc\\processed",
+    "output_path": "results\\stress-benchmark\\summary.json",
+    "processed_root": "data/rts-gmlc/processed",
     "reserve_factor_grid": [
       0.0,
       0.05,
@@ -1130,3 +1130,5 @@
     "validation": 96
   }
 }
+
+

@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass
@@ -21,7 +21,7 @@ class ShiftConditionEvaluation:
 
 
 @dataclass(frozen=True)
-class StressPrototypeConfig:
+class StressStudyConfig:
     processed_root: str
     run_label: str = "run1"
     split_fractions: SplitFractions = SplitFractions(train=0.6, calibration=0.2, validation=0.1)
@@ -40,8 +40,8 @@ class StressPrototypeConfig:
 
 
 @dataclass(frozen=True)
-class StressPrototypeResult:
-    config: StressPrototypeConfig
+class StressStudyResult:
+    config: StressStudyConfig
     dataset_summary: dict[str, object]
     split_summary: dict[str, int]
     selectors: StressTestSelectors
@@ -55,7 +55,7 @@ def _slice_records(records: tuple, limit: int | None) -> tuple:
     return tuple(records[:limit])
 
 
-def run_stress_prototype(config: StressPrototypeConfig) -> StressPrototypeResult:
+def run_stress_study(config: StressStudyConfig) -> StressStudyResult:
     dataset: NominalDataset = load_processed_rts_gmlc_dataset(
         config.processed_root,
         max_records=config.max_records,
@@ -113,7 +113,7 @@ def run_stress_prototype(config: StressPrototypeConfig) -> StressPrototypeResult
                 ),
             )
         )
-    result = StressPrototypeResult(
+    result = StressStudyResult(
         config=config,
         dataset_summary={
             "source": dataset.metadata.source,
@@ -138,3 +138,4 @@ def run_stress_prototype(config: StressPrototypeConfig) -> StressPrototypeResult
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(json.dumps(asdict(result), indent=2, sort_keys=True), encoding="utf-8")
     return result
+

@@ -1,12 +1,12 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import argparse
 import sys
 from pathlib import Path
 
 
-NEXT_PAPER_ROOT = Path(__file__).resolve().parents[1]
-SRC = NEXT_PAPER_ROOT / "src"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SRC = REPO_ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
@@ -15,8 +15,7 @@ from conformal_dispatch.cross_family_replication import CrossFamilyReplicationCo
 
 def _default_rts_processed_root() -> str:
     candidates = (
-        NEXT_PAPER_ROOT / "data" / "rts-gmlc" / "processed",
-        NEXT_PAPER_ROOT.parent / "archive" / "2026-03-24" / "data" / "rts-gmlc" / "processed",
+        REPO_ROOT / "data" / "rts-gmlc" / "processed",
     )
     for candidate in candidates:
         if (candidate / "metadata.json").exists():
@@ -32,11 +31,11 @@ def main() -> None:
     )
     parser.add_argument(
         "--ferc-root",
-        default=str(NEXT_PAPER_ROOT / "data" / "pglib-uc" / "ferc"),
+        default=str(REPO_ROOT / "data" / "pglib-uc" / "ferc"),
     )
     parser.add_argument(
         "--output",
-        default=str(NEXT_PAPER_ROOT / "results" / "cross-family-replication" / "summary.json"),
+        default=str(REPO_ROOT / "results" / "cross-family-replication" / "summary.json"),
     )
     args = parser.parse_args()
 
@@ -58,3 +57,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

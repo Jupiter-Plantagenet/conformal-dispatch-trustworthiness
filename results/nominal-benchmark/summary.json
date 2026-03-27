@@ -1,4 +1,4 @@
-{
+﻿{
   "benchmark": {
     "mean_calibrated_upper_margin": 20.290516041847713,
     "mean_raw_upper_margin": 14.334106533038472,
@@ -517,8 +517,8 @@
     "max_validation_records": 64,
     "miscoverage_alpha": 0.1,
     "operational_risk_alpha": 0.05,
-    "output_path": "C:\\Users\\user\\CascadeProjects\\Operation Arctic Sun\\trustworthy-dispatch-under-shift\\next-paper\\results\\nominal-prototype\\summary.json",
-    "processed_root": "C:\\Users\\user\\CascadeProjects\\Operation Arctic Sun\\trustworthy-dispatch-under-shift\\archive\\2026-03-24\\data\\rts-gmlc\\processed",
+    "output_path": "results\\nominal-benchmark\\summary.json",
+    "processed_root": "data/rts-gmlc/processed",
     "reserve_factor_grid": [
       0.0,
       0.05,
@@ -564,3 +564,5 @@
     "validation": 64
   }
 }
+
+

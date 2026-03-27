@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import argparse
 import json
@@ -19,7 +19,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run calibration-to-operations analysis across temporal windows.")
     parser.add_argument(
         "--processed-root",
-        default=str(ROOT.parent / "archive" / "2026-03-24" / "data" / "rts-gmlc" / "processed"),
+        default=str(ROOT / "data" / "rts-gmlc" / "processed"),
         help="Path to the processed RTS-GMLC artifact directory.",
     )
     parser.add_argument(
@@ -46,3 +46,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

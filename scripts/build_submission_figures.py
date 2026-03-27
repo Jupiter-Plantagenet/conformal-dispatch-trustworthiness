@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 from pathlib import Path
@@ -90,7 +90,7 @@ def _policy_lookup(policy_results: list[dict], policy_name: str) -> dict:
 
 
 def build_stress_comparison_figure() -> None:
-    payload = _read_json(RESULTS / "stress-prototype" / "summary.json")
+    payload = _read_json(RESULTS / "stress-benchmark" / "summary.json")
     nominal = payload["nominal_benchmark"]["policy_results"]
     shifted = {
         item["condition_name"]: item["policy_results"]
@@ -316,3 +316,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

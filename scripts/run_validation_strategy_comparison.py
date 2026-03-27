@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import argparse
 import json
@@ -12,19 +12,19 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from conformal_dispatch.strategy_runner import StrategyPrototypeConfig, run_strategy_prototype
+from conformal_dispatch.strategy_runner import ValidationStrategyConfig, run_validation_strategy_comparison
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Compare validation-selection strategies for conformal dispatch.")
     parser.add_argument(
         "--processed-root",
-        default=str(ROOT.parent / "archive" / "2026-03-24" / "data" / "rts-gmlc" / "processed"),
+        default=str(ROOT / "data" / "rts-gmlc" / "processed"),
         help="Path to the processed RTS-GMLC artifact directory.",
     )
     parser.add_argument(
         "--output-path",
-        default=str(ROOT / "results" / "strategy-prototype" / "summary.json"),
+        default=str(ROOT / "results" / "validation-strategy-comparison" / "summary.json"),
         help="Where to write the JSON summary.",
     )
     parser.add_argument("--max-records", type=int, default=1024, help="Optional cap on total loaded records.")
@@ -32,7 +32,7 @@ def main() -> None:
     parser.add_argument("--max-test-records", type=int, default=96)
     parser.add_argument("--validation-window-count", type=int, default=4)
     args = parser.parse_args()
-    config = StrategyPrototypeConfig(
+    config = ValidationStrategyConfig(
         processed_root=args.processed_root,
         max_records=args.max_records,
         max_validation_records=args.max_validation_records,
@@ -40,9 +40,11 @@ def main() -> None:
         validation_window_count=args.validation_window_count,
         output_path=args.output_path,
     )
-    result = run_strategy_prototype(config)
+    result = run_validation_strategy_comparison(config)
     print(json.dumps(asdict(result), indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
     main()
+
+

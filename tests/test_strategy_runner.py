@@ -1,9 +1,9 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 from pathlib import Path
 
-from conformal_dispatch.strategy_runner import StrategyPrototypeConfig, run_strategy_prototype
+from conformal_dispatch.strategy_runner import ValidationStrategyConfig, run_validation_strategy_comparison
 
 
 def _write_processed_fixture(root: Path) -> None:
@@ -56,8 +56,8 @@ def _write_processed_fixture(root: Path) -> None:
 def test_strategy_runner_produces_three_strategy_results(tmp_path: Path) -> None:
     _write_processed_fixture(tmp_path)
     output_path = tmp_path / "strategy.json"
-    result = run_strategy_prototype(
-        StrategyPrototypeConfig(
+    result = run_validation_strategy_comparison(
+        ValidationStrategyConfig(
             processed_root=str(tmp_path),
             output_path=str(output_path),
             max_validation_records=3,
@@ -69,3 +69,4 @@ def test_strategy_runner_produces_three_strategy_results(tmp_path: Path) -> None
     )
     assert output_path.exists()
     assert len(result.strategy_results) == 3
+

@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import csv
 import json
@@ -23,8 +23,8 @@ def _write_csv(path: Path, rows: list[dict[str, object]], fieldnames: list[str])
 
 
 def main() -> None:
-    nominal = _read_json(RESULTS / "nominal-prototype" / "summary.json")
-    stress = _read_json(RESULTS / "stress-prototype" / "summary.json")
+    nominal = _read_json(RESULTS / "nominal-benchmark" / "summary.json")
+    stress = _read_json(RESULTS / "stress-benchmark" / "summary.json")
     temporal_2048 = _read_json(RESULTS / "temporal-replication" / "summary.json")
     temporal_4096 = _read_json(RESULTS / "temporal-replication" / "summary-4096.json")
     calibration = _read_json(RESULTS / "calibration-analysis" / "summary.json")
@@ -300,8 +300,8 @@ def main() -> None:
         "",
         f"- `2048`-record temporal replication: `{temporal_2048['successful_replications']}/{temporal_2048['replication_count']}` successful validation windows",
         f"- `4096`-record temporal replication: `{temporal_4096['successful_replications']}/{temporal_4096['replication_count']}` successful validation windows",
-        f"- stress prototype nominal conformal violation: `{stress['nominal_benchmark']['policy_results'][-1]['violation_rate']:.4f}`",
-        f"- stress prototype nominal raw-risk violation: `{next(policy['violation_rate'] for policy in stress['nominal_benchmark']['policy_results'] if policy['policy_name'] == 'uncalibrated risk-budgeted dispatch'):.4f}`",
+        f"- stress study nominal conformal violation: `{stress['nominal_benchmark']['policy_results'][-1]['violation_rate']:.4f}`",
+        f"- stress study nominal raw-risk violation: `{next(policy['violation_rate'] for policy in stress['nominal_benchmark']['policy_results'] if policy['policy_name'] == 'uncalibrated risk-budgeted dispatch'):.4f}`",
         f"- calibration analysis failed-window mean point violation: `{next(cohort['mean_point_test_violation_rate'] for cohort in calibration['aggregates'] if cohort['cohort_name'] == 'failed_selection'):.4f}`",
         f"- strengthening fairness sweep (`q=0.90,0.95,0.99`) successful selections: `{sum(1 for item in strengthening_4096['baseline_fairness'] if item['selection_succeeded'])}/{len(strengthening_4096['baseline_fairness'])}`",
         f"- strengthening larger-slice (`8192`) alpha-0.05/window-128 success rate: `{next(item['success_rate'] for item in strengthening_8192['selection_sensitivity_summaries'] if item['setting_name'] == 'alpha_0.05_window_128_large'):.4f}`",
@@ -317,3 +317,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

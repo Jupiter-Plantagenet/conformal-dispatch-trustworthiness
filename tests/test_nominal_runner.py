@@ -1,9 +1,9 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 from pathlib import Path
 
-from conformal_dispatch.nominal_runner import NominalPrototypeConfig, run_nominal_prototype
+from conformal_dispatch.nominal_runner import NominalStudyConfig, run_nominal_study
 
 
 def _write_processed_fixture(root: Path) -> None:
@@ -56,8 +56,8 @@ def _write_processed_fixture(root: Path) -> None:
 def test_nominal_runner_writes_output(tmp_path: Path) -> None:
     _write_processed_fixture(tmp_path)
     output_path = tmp_path / "result.json"
-    result = run_nominal_prototype(
-        NominalPrototypeConfig(
+    result = run_nominal_study(
+        NominalStudyConfig(
             processed_root=str(tmp_path),
             output_path=str(output_path),
             max_validation_records=2,
@@ -67,3 +67,4 @@ def test_nominal_runner_writes_output(tmp_path: Path) -> None:
     assert output_path.exists()
     assert result.benchmark.selected_lambda is not None
     assert any(policy.policy_name == "point dispatch" for policy in result.benchmark.policy_results)
+

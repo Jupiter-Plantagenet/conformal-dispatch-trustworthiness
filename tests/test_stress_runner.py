@@ -1,9 +1,9 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 from pathlib import Path
 
-from conformal_dispatch.stress_runner import StressPrototypeConfig, run_stress_prototype
+from conformal_dispatch.stress_runner import StressStudyConfig, run_stress_study
 
 
 def _write_processed_fixture(root: Path) -> None:
@@ -56,8 +56,8 @@ def _write_processed_fixture(root: Path) -> None:
 def test_stress_runner_writes_shift_results(tmp_path: Path) -> None:
     _write_processed_fixture(tmp_path)
     output_path = tmp_path / "stress.json"
-    result = run_stress_prototype(
-        StressPrototypeConfig(
+    result = run_stress_study(
+        StressStudyConfig(
             processed_root=str(tmp_path),
             output_path=str(output_path),
             max_validation_records=3,
@@ -69,3 +69,4 @@ def test_stress_runner_writes_shift_results(tmp_path: Path) -> None:
     assert output_path.exists()
     assert result.nominal_benchmark.selected_lambda is not None
     assert len(result.shifted_conditions) == 6
+

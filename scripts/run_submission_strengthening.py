@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import argparse
 import sys
@@ -18,7 +18,7 @@ def main() -> None:
     parser.add_argument(
         "--processed-root",
         type=str,
-        default=str(ROOT.parent / "archive" / "2026-03-24" / "data" / "rts-gmlc" / "processed"),
+        default=str(ROOT / "data" / "rts-gmlc" / "processed"),
     )
     parser.add_argument("--max-records", type=int, default=16384)
     parser.add_argument("--run-label", type=str, default="strengthening1")
@@ -58,3 +58,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

@@ -1,4 +1,4 @@
-{
+﻿{
   "baseline_fairness": [],
   "config": {
     "emergency_penalty_per_mw": 1000.0,
@@ -37,8 +37,8 @@
     "mechanism_test_window_size": 128,
     "mechanism_validation_window_size": 128,
     "miscoverage_alpha": 0.1,
-    "output_path": "C:\\Users\\user\\CascadeProjects\\Operation Arctic Sun\\trustworthy-dispatch-under-shift\\next-paper\\results\\submission-strengthening\\summary-8192-sensitivity.json",
-    "processed_root": "C:\\Users\\user\\CascadeProjects\\Operation Arctic Sun\\trustworthy-dispatch-under-shift\\archive\\2026-03-24\\data\\rts-gmlc\\processed",
+    "output_path": "results\\submission-strengthening\\summary-8192-sensitivity.json",
+    "processed_root": "data/rts-gmlc/processed",
     "raw_upper_quantile_levels": [],
     "robust_scenario_count": 8,
     "run_label": "strengthening1",
@@ -542,3 +542,4 @@
     "validation": 819
   }
 }
+

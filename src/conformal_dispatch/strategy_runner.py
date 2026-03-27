@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass
@@ -21,7 +21,7 @@ class ShiftConditionEvaluation:
 
 
 @dataclass(frozen=True)
-class StrategyPrototypeConfig:
+class ValidationStrategyConfig:
     processed_root: str
     run_label: str = "run1"
     split_fractions: SplitFractions = SplitFractions(train=0.6, calibration=0.2, validation=0.1)
@@ -50,8 +50,8 @@ class StrategyEvaluation:
 
 
 @dataclass(frozen=True)
-class StrategyPrototypeResult:
-    config: StrategyPrototypeConfig
+class ValidationStrategyResult:
+    config: ValidationStrategyConfig
     dataset_summary: dict[str, object]
     split_summary: dict[str, int]
     selectors: StressTestSelectors
@@ -64,7 +64,7 @@ def _slice_records(records: tuple, limit: int | None) -> tuple:
     return tuple(records[:limit])
 
 
-def run_strategy_prototype(config: StrategyPrototypeConfig) -> StrategyPrototypeResult:
+def run_validation_strategy_comparison(config: ValidationStrategyConfig) -> ValidationStrategyResult:
     dataset: NominalDataset = load_processed_rts_gmlc_dataset(
         config.processed_root,
         max_records=config.max_records,
@@ -163,7 +163,7 @@ def run_strategy_prototype(config: StrategyPrototypeConfig) -> StrategyPrototype
             )
         )
 
-    result = StrategyPrototypeResult(
+    result = ValidationStrategyResult(
         config=config,
         dataset_summary={
             "source": dataset.metadata.source,
@@ -187,3 +187,4 @@ def run_strategy_prototype(config: StrategyPrototypeConfig) -> StrategyPrototype
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(json.dumps(asdict(result), indent=2, sort_keys=True), encoding="utf-8")
     return result
+

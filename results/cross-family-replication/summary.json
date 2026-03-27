@@ -1,7 +1,7 @@
-{
+﻿{
   "config": {
     "emergency_penalty_per_mw": 1000.0,
-    "ferc_root": "C:\\Users\\user\\CascadeProjects\\Operation Arctic Sun\\trustworthy-dispatch-under-shift\\next-paper\\data\\pglib-uc\\ferc",
+    "ferc_root": "data\\pglib-uc\\ferc",
     "lambda_grid": [
       0.0,
       0.1,
@@ -17,7 +17,7 @@
     ],
     "miscoverage_alpha": 0.1,
     "operational_risk_alpha": 0.05,
-    "output_path": "C:\\Users\\user\\CascadeProjects\\Operation Arctic Sun\\trustworthy-dispatch-under-shift\\next-paper\\results\\cross-family-replication\\summary.json",
+    "output_path": "results\\cross-family-replication\\summary.json",
     "quarter_max_windows_per_block": 1,
     "quarter_start_months": [
       1,
@@ -40,7 +40,7 @@
       0.45,
       0.5
     ],
-    "rts_processed_root": "C:\\Users\\user\\CascadeProjects\\Operation Arctic Sun\\trustworthy-dispatch-under-shift\\archive\\2026-03-24\\data\\rts-gmlc\\processed",
+    "rts_processed_root": "data/rts-gmlc/processed",
     "run_label": "cross_family_v2",
     "split_fractions": {
       "calibration": 0.2,
@@ -830,3 +830,4 @@
     }
   ]
 }
+

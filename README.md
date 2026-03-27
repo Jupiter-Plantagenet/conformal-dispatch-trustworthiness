@@ -1,4 +1,4 @@
-# Conformal Dispatch Trustworthiness
+﻿# Conformal Dispatch Trustworthiness
 
 This repository contains the code, data slices, saved numerical results, and plotting assets for the Applied Energy submission:
 
@@ -7,7 +7,7 @@ This repository contains the code, data slices, saved numerical results, and plo
 ## Repository Layout
 
 - `src/conformal_dispatch/`: core experimental code
-- `scripts/`: reproducible runners for the reported studies and manuscript build
+- `scripts/`: reproducible runners for the reported studies and artifact generation
 - `tests/`: unit and regression tests
 - `data/`: public benchmark inputs used in the cross-family study
 - `results/`: saved numerical outputs, tables, and figures used in the manuscript
@@ -32,14 +32,18 @@ pytest tests -q
 
 ## Key Entry Points
 
-- `python scripts/run_stress_prototype.py`
+- `python scripts/run_stress_study.py`
+- `python scripts/run_nominal_study.py`
 - `python scripts/run_temporal_replication.py`
 - `python scripts/run_calibration_analysis.py`
 - `python scripts/run_calendar_block_replication.py`
 - `python scripts/run_cross_family_replication.py`
+- `python scripts/run_validation_strategy_comparison.py`
 
 ## Notes
 
 - The repository is arranged as a standalone companion artifact package rather than as an internal workspace.
 - Manuscript source files are intentionally excluded from this public code-and-data repository.
 - The outer project history is intentionally not required to understand or run the material in this directory.
+- Public `PGLib-UC FERC` inputs are included directly. The larger processed `RTS-GMLC` artifact should be placed under `data/rts-gmlc/processed`; see `data/rts-gmlc/README.md`.
+

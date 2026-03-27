@@ -1,4 +1,4 @@
-{
+﻿{
   "baseline_fairness": [
     {
       "failure_reason": "no validation lambda satisfied the operational risk target",
@@ -179,8 +179,8 @@
     "mechanism_test_window_size": 128,
     "mechanism_validation_window_size": 128,
     "miscoverage_alpha": 0.1,
-    "output_path": "next-paper/results/submission-strengthening/summary-4096.json",
-    "processed_root": "C:\\Users\\user\\CascadeProjects\\Operation Arctic Sun\\trustworthy-dispatch-under-shift\\archive\\2026-03-24\\data\\rts-gmlc\\processed",
+    "output_path": "results/submission-strengthening/summary-4096.json",
+    "processed_root": "data/rts-gmlc/processed",
     "raw_upper_quantile_levels": [
       0.9,
       0.95,
@@ -709,3 +709,4 @@
     "validation": 409
   }
 }
+

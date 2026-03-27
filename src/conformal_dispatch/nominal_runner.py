@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass
@@ -16,7 +16,7 @@ DEFAULT_RESERVE_GRID = tuple(round(index * 0.05, 2) for index in range(11))
 
 
 @dataclass(frozen=True)
-class NominalPrototypeConfig:
+class NominalStudyConfig:
     processed_root: str
     run_label: str = "run1"
     split_fractions: SplitFractions = SplitFractions(train=0.6, calibration=0.2, validation=0.1)
@@ -33,8 +33,8 @@ class NominalPrototypeConfig:
 
 
 @dataclass(frozen=True)
-class NominalPrototypeResult:
-    config: NominalPrototypeConfig
+class NominalStudyResult:
+    config: NominalStudyConfig
     dataset_summary: dict[str, object]
     split_summary: dict[str, int]
     benchmark: NominalBenchmarkResult
@@ -46,7 +46,7 @@ def _slice_records(records: Sequence[object], limit: int | None) -> tuple[object
     return tuple(records[:limit])
 
 
-def run_nominal_prototype(config: NominalPrototypeConfig) -> NominalPrototypeResult:
+def run_nominal_study(config: NominalStudyConfig) -> NominalStudyResult:
     dataset: NominalDataset = load_processed_rts_gmlc_dataset(
         config.processed_root,
         max_records=config.max_records,
@@ -77,7 +77,7 @@ def run_nominal_prototype(config: NominalPrototypeConfig) -> NominalPrototypeRes
         alpha=config.operational_risk_alpha,
         emergency_penalty_per_mw=config.emergency_penalty_per_mw,
     )
-    result = NominalPrototypeResult(
+    result = NominalStudyResult(
         config=config,
         dataset_summary={
             "source": dataset.metadata.source,
@@ -100,3 +100,4 @@ def run_nominal_prototype(config: NominalPrototypeConfig) -> NominalPrototypeRes
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(json.dumps(asdict(result), indent=2, sort_keys=True), encoding="utf-8")
     return result
+

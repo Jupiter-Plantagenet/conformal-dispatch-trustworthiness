@@ -1,4 +1,4 @@
-"""Core package for the conformal risk-controlled dispatch project."""
+﻿"""Core package for the conformal risk-controlled dispatch project."""
 
 from .calibration import (
     BuswiseConformalBundle,
@@ -48,7 +48,7 @@ from .dispatch_eval import (
     evaluate_policy,
     solve_deterministic_dispatch,
 )
-from .nominal_runner import NominalPrototypeConfig, NominalPrototypeResult, run_nominal_prototype
+from .nominal_runner import NominalStudyConfig, NominalStudyResult, run_nominal_study
 from .risk_control import (
     CandidateEvaluation,
     NominalBenchmarkResult,
@@ -65,9 +65,9 @@ from .selection import (
     select_parameter_robustly,
 )
 from .shift import ShiftSpec, StressTestSelectors, apply_shift, apply_shift_set, default_shift_specs, derive_stress_test_selectors
-from .stress_runner import ShiftConditionEvaluation, StressPrototypeConfig, StressPrototypeResult, run_stress_prototype
+from .stress_runner import ShiftConditionEvaluation, StressStudyConfig, StressStudyResult, run_stress_study
 from .strengthening import SubmissionStrengtheningConfig, SubmissionStrengtheningResult, run_submission_strengthening
-from .strategy_runner import StrategyEvaluation, StrategyPrototypeConfig, StrategyPrototypeResult, run_strategy_prototype
+from .strategy_runner import StrategyEvaluation, ValidationStrategyConfig, ValidationStrategyResult, run_validation_strategy_comparison
 
 __all__ = [
     "BuswiseConformalBundle",
@@ -86,14 +86,14 @@ __all__ = [
     "SHARED_COPPERPLATE_FEATURE_KEYS",
     "ShiftSpec",
     "StrategyEvaluation",
-    "StrategyPrototypeConfig",
-    "StrategyPrototypeResult",
+    "ValidationStrategyConfig",
+    "ValidationStrategyResult",
     "Generator",
     "GridCase",
     "NominalBenchmarkResult",
     "NominalDataset",
-    "NominalPrototypeConfig",
-    "NominalPrototypeResult",
+    "NominalStudyConfig",
+    "NominalStudyResult",
     "NominalSplits",
     "PolicyAggregate",
     "PolicyEvaluation",
@@ -103,8 +103,8 @@ __all__ = [
     "RobustSelectionResult",
     "SnapshotRecord",
     "SplitFractions",
-    "StressPrototypeConfig",
-    "StressPrototypeResult",
+    "StressStudyConfig",
+    "StressStudyResult",
     "StressTestSelectors",
     "SubmissionStrengtheningConfig",
     "SubmissionStrengtheningResult",
@@ -130,11 +130,12 @@ __all__ = [
     "run_calendar_block_replication",
     "run_cross_family_replication",
     "run_nominal_benchmark",
-    "run_nominal_prototype",
+    "run_nominal_study",
     "run_submission_strengthening",
-    "run_stress_prototype",
-    "run_strategy_prototype",
+    "run_stress_study",
+    "run_validation_strategy_comparison",
     "select_parameter_robustly",
     "solve_deterministic_dispatch",
     "derive_stress_test_selectors",
 ]
+

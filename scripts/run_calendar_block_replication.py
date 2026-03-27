@@ -16,14 +16,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run rolling calendar-block replication on the full RTS-GMLC archive.")
     parser.add_argument(
         "--processed-root",
-        default=str(
-            ROOT.parent
-            / "archive"
-            / "2026-03-24"
-            / "data"
-            / "rts-gmlc"
-            / "processed"
-        ),
+        default=str(ROOT / "data" / "rts-gmlc" / "processed"),
         help="Path to the processed RTS-GMLC artifact directory.",
     )
     parser.add_argument(
