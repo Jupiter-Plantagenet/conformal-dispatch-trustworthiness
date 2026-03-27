@@ -1,0 +1,5 @@
+block_label,block_start_date,block_end_date,window_count,conformal_success_count,conformal_success_rate,mean_validation_min_lambda_violation_rate,mean_point_test_violation_rate_all,mean_conformal_risk_test_violation_rate_success,mean_raw_risk_test_violation_rate_success
+2020-01_start,2020-01-01,2020-01-29,6,0,0.0,0.8567708333333334,0.8723958333333334,,
+2020-04_start,2020-04-01,2020-04-29,6,6,1.0,0.0026041666666666665,0.13541666666666666,0.12760416666666666,0.12760416666666666
+2020-07_start,2020-07-01,2020-07-29,6,6,1.0,0.0,0.0,0.0,0.0
+2020-10_start,2020-10-01,2020-10-29,6,6,1.0,0.0,0.0,0.0,0.0

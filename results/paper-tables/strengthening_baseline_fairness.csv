@@ -1,0 +1,4 @@
+raw_upper_quantile_level,selection_succeeded,failure_reason,validation_min_lambda_violation_rate,validation_upper_coverage,nominal_point_violation_rate,nominal_raw_risk_violation_rate,nominal_conformal_risk_violation_rate
+0.9,False,no validation lambda satisfied the operational risk target,0.6770833333333334,0.911244292237443,1.0,,
+0.95,False,no validation lambda satisfied the operational risk target,0.6770833333333334,0.9577625570776256,1.0,,
+0.99,False,no validation lambda satisfied the operational risk target,0.6770833333333334,0.9944349315068494,1.0,,

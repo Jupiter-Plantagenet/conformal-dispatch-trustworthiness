@@ -1,0 +1,4 @@
+cohort_name,window_count,mean_validation_upper_coverage,mean_test_upper_coverage,mean_validation_abs_error_mw,mean_test_abs_error_mw,mean_validation_min_lambda_violation_rate,mean_point_test_violation_rate,mean_raw_risk_test_violation_rate,mean_conformal_risk_test_violation_rate,mean_robust_test_violation_rate
+all_windows,6,0.9486658105022832,0.9686786529680367,794.335617708104,610.1000990244414,0.4114583333333333,0.3541666666666667,,,1.0
+successful_selection,2,0.9554794520547945,0.9747431506849316,970.4312874564573,612.2019374600912,0.0,0.0,0.0,0.0,1.0
+failed_selection,4,0.9452589897260274,0.965646404109589,706.2877828339273,609.0491798066164,0.6171875,0.53125,,,1.0

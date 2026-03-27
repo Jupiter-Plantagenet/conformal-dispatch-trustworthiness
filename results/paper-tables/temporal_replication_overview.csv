@@ -1,0 +1,3 @@
+loaded_records,replication_count,successful_replications,failed_replications,failure_rate
+2048,3,0,3,1.0
+4096,6,2,4,0.6666666666666666

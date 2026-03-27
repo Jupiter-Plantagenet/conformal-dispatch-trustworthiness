@@ -1,0 +1,7 @@
+loaded_records,setting_name,window_count,success_count,success_rate,mean_validation_min_lambda_violation_rate,mean_point_test_violation_rate_all,mean_point_test_violation_rate_failure,mean_conformal_test_violation_rate_success
+4096,alpha_0.05_window_64,6,2,0.3333333333333333,0.4114583333333333,0.3541666666666667,0.53125,0.0
+4096,alpha_0.05_window_128,3,1,0.3333333333333333,0.4348958333333333,0.34375,0.015625,0.9375
+4096,alpha_0.05_window_256,1,0,0.0,0.25390625,0.5,0.5,
+4096,alpha_0.10_window_128,3,1,0.3333333333333333,0.4348958333333333,0.34375,0.015625,0.9375
+8192,alpha_0.05_window_128_large,6,0,0.0,0.75390625,0.9765625,0.9765625,
+8192,alpha_0.10_window_128_large,6,0,0.0,0.75390625,0.9765625,0.9765625,

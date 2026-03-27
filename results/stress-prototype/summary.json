@@ -1,0 +1,1132 @@
+{
+  "config": {
+    "emergency_penalty_per_mw": 1000.0,
+    "lambda_grid": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "max_records": 1024,
+    "max_test_records": 96,
+    "max_validation_records": 96,
+    "miscoverage_alpha": 0.1,
+    "operational_risk_alpha": 0.05,
+    "output_path": "C:\\Users\\user\\CascadeProjects\\Operation Arctic Sun\\trustworthy-dispatch-under-shift\\next-paper\\results\\stress-prototype\\summary.json",
+    "processed_root": "C:\\Users\\user\\CascadeProjects\\Operation Arctic Sun\\trustworthy-dispatch-under-shift\\archive\\2026-03-24\\data\\rts-gmlc\\processed",
+    "reserve_factor_grid": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5
+    ],
+    "robust_scenario_count": 8,
+    "run_label": "run1",
+    "split_fractions": {
+      "calibration": 0.2,
+      "train": 0.6,
+      "validation": 0.1
+    },
+    "top_k_buses": 5,
+    "top_k_lines": 5
+  },
+  "dataset_summary": {
+    "bus_count": 73,
+    "feature_keys": [
+      "total_load_lag_1",
+      "regional_load_da_1",
+      "regional_load_da_2",
+      "regional_load_da_3",
+      "total_wind_da",
+      "total_pv_da",
+      "total_rtpv_da",
+      "renewable_da_total"
+    ],
+    "generator_count": 94,
+    "line_count": 120,
+    "snapshot_record_count": 1024,
+    "source": "GridMod/RTS-GMLC"
+  },
+  "nominal_benchmark": {
+    "mean_calibrated_upper_margin": 20.290516041847717,
+    "mean_raw_upper_margin": 14.334106533038472,
+    "policy_results": [
+      {
+        "mean_conservatism_mw": 0.0,
+        "mean_emergency_balance_mw": 34.59456640006595,
+        "mean_operational_cost": 60185.26995925846,
+        "mean_oracle_regret": 11206.282025488637,
+        "mean_redispatch_cost": 8807.371546012952,
+        "mean_schedule_cost": 16783.33201317955,
+        "policy_name": "point dispatch",
+        "record_count": 96,
+        "tail_oracle_regret": 75714.32478063345,
+        "violation_rate": 0.16666666666666666
+      },
+      {
+        "mean_conservatism_mw": 605.4337391313887,
+        "mean_emergency_balance_mw": 34.59456640006595,
+        "mean_operational_cost": 65070.10886161061,
+        "mean_oracle_regret": 16091.1209278408,
+        "mean_redispatch_cost": 2647.494594727183,
+        "mean_schedule_cost": 27828.04786681748,
+        "policy_name": "fixed reserve factor",
+        "record_count": 96,
+        "tail_oracle_regret": 23686.673028991165,
+        "violation_rate": 0.16666666666666666
+      },
+      {
+        "mean_conservatism_mw": -1.1605531350748302e-13,
+        "mean_emergency_balance_mw": 34.10106669031742,
+        "mean_operational_cost": 60878.42036852828,
+        "mean_oracle_regret": 11899.43243475846,
+        "mean_redispatch_cost": 9260.960793940754,
+        "mean_schedule_cost": 17516.392884270103,
+        "policy_name": "robust dispatch",
+        "record_count": 96,
+        "tail_oracle_regret": 75714.32478063345,
+        "violation_rate": 0.16666666666666666
+      },
+      {
+        "mean_conservatism_mw": 1046.3897769118084,
+        "mean_emergency_balance_mw": 27.93811959197103,
+        "mean_operational_cost": 70356.05665108336,
+        "mean_oracle_regret": 22611.588590392465,
+        "mean_redispatch_cost": 4579.464517994692,
+        "mean_schedule_cost": 37838.472541117626,
+        "policy_name": "uncalibrated upper-quantile dispatch",
+        "record_count": 96,
+        "tail_oracle_regret": 42287.42145389976,
+        "violation_rate": 0.15625
+      },
+      {
+        "mean_conservatism_mw": 732.4728438382659,
+        "mean_emergency_balance_mw": 31.367097459818567,
+        "mean_operational_cost": 64612.650122085004,
+        "mean_oracle_regret": 16772.45201674683,
+        "mean_redispatch_cost": 2671.352690605184,
+        "mean_schedule_cost": 30574.19997166125,
+        "policy_name": "uncalibrated risk-budgeted dispatch",
+        "record_count": 96,
+        "tail_oracle_regret": 25502.926152561136,
+        "violation_rate": 0.15625
+      },
+      {
+        "mean_conservatism_mw": 1481.207671054883,
+        "mean_emergency_balance_mw": 27.938119591971034,
+        "mean_operational_cost": 84796.1442715912,
+        "mean_oracle_regret": 35836.79111747424,
+        "mean_redispatch_cost": 9669.103207569053,
+        "mean_schedule_cost": 47188.9214720511,
+        "policy_name": "conformal upper-bound dispatch",
+        "record_count": 96,
+        "tail_oracle_regret": 59666.56242340201,
+        "violation_rate": 0.15625
+      },
+      {
+        "mean_conservatism_mw": 740.6038355274414,
+        "mean_emergency_balance_mw": 33.9872530283266,
+        "mean_operational_cost": 67599.70239250611,
+        "mean_oracle_regret": 18620.71445873629,
+        "mean_redispatch_cost": 3080.4238606507133,
+        "mean_schedule_cost": 30532.02550352879,
+        "policy_name": "conformal risk-budgeted dispatch",
+        "record_count": 96,
+        "tail_oracle_regret": 27306.656686258484,
+        "violation_rate": 0.16666666666666666
+      }
+    ],
+    "selected_lambda": 0.5,
+    "selected_raw_lambda": 0.7,
+    "selected_reserve_factor": 0.2,
+    "test_lambda_curve": [
+      {
+        "feasible_under_risk_target": false,
+        "mean_emergency_balance_mw": 34.59456640006595,
+        "mean_operational_cost": 60185.26995925846,
+        "mean_oracle_regret": 11206.282025488637,
+        "parameter_value": 0.0,
+        "tail_oracle_regret": 75714.32478063345,
+        "violation_rate": 0.16666666666666666
+      },
+      {
+        "feasible_under_risk_target": false,
+        "mean_emergency_balance_mw": 34.59456640006595,
+        "mean_operational_cost": 59852.73931284813,
+        "mean_oracle_regret": 10873.751379078314,
+        "parameter_value": 0.1,
+        "tail_oracle_regret": 50569.93005079561,
+        "violation_rate": 0.16666666666666666
+      },
+      {
+        "feasible_under_risk_target": false,
+        "mean_emergency_balance_mw": 34.59456640006595,
+        "mean_operational_cost": 60884.0974966308,
+        "mean_oracle_regret": 11905.109562860982,
+        "parameter_value": 0.2,
+        "tail_oracle_regret": 31974.326532021427,
+        "violation_rate": 0.16666666666666666
+      },
+      {
+        "feasible_under_risk_target": false,
+        "mean_emergency_balance_mw": 34.59456640006595,
+        "mean_operational_cost": 62347.43351257447,
+        "mean_oracle_regret": 13368.445578804649,
+        "parameter_value": 0.3,
+        "tail_oracle_regret": 21152.782661467074,
+        "violation_rate": 0.16666666666666666
+      },
+      {
+        "feasible_under_risk_target": false,
+        "mean_emergency_balance_mw": 34.59456640006595,
+        "mean_operational_cost": 64964.52900126918,
+        "mean_oracle_regret": 15985.541067499371,
+        "parameter_value": 0.4,
+        "tail_oracle_regret": 24118.96718198978,
+        "violation_rate": 0.16666666666666666
+      },
+      {
+        "feasible_under_risk_target": false,
+        "mean_emergency_balance_mw": 33.9872530283266,
+        "mean_operational_cost": 67599.70239250611,
+        "mean_oracle_regret": 18620.71445873629,
+        "parameter_value": 0.5,
+        "tail_oracle_regret": 27306.656686258484,
+        "violation_rate": 0.16666666666666666
+      },
+      {
+        "feasible_under_risk_target": false,
+        "mean_emergency_balance_mw": 31.00816460305543,
+        "mean_operational_cost": 67922.48205666072,
+        "mean_oracle_regret": 20027.261024646057,
+        "parameter_value": 0.6,
+        "tail_oracle_regret": 30582.16325909961,
+        "violation_rate": 0.15625
+      },
+      {
+        "feasible_under_risk_target": false,
+        "mean_emergency_balance_mw": 28.475308644784622,
+        "mean_operational_cost": 69230.393136109,
+        "mean_oracle_regret": 21355.78278627712,
+        "parameter_value": 0.7,
+        "tail_oracle_regret": 36482.18391690342,
+        "violation_rate": 0.15625
+      },
+      {
+        "feasible_under_risk_target": false,
+        "mean_emergency_balance_mw": 27.938119591971034,
+        "mean_operational_cost": 73408.75690806335,
+        "mean_oracle_regret": 25196.73260183289,
+        "parameter_value": 0.8,
+        "tail_oracle_regret": 43091.279118629376,
+        "violation_rate": 0.15625
+      },
+      {
+        "feasible_under_risk_target": false,
+        "mean_emergency_balance_mw": 27.93811959197103,
+        "mean_operational_cost": 78766.58584890925,
+        "mean_oracle_regret": 30004.911517230517,
+        "parameter_value": 0.9,
+        "tail_oracle_regret": 50507.61754265665,
+        "violation_rate": 0.15625
+      },
+      {
+        "feasible_under_risk_target": false,
+        "mean_emergency_balance_mw": 27.938119591971034,
+        "mean_operational_cost": 84796.1442715912,
+        "mean_oracle_regret": 35836.79111747424,
+        "parameter_value": 1.0,
+        "tail_oracle_regret": 59666.56242340201,
+        "violation_rate": 0.15625
+      }
+    ],
+    "upper_coverage": 0.9323630136986302,
+    "validation_lambda_curve": [
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 78964.02171334757,
+        "mean_oracle_regret": 49710.404502272315,
+        "parameter_value": 0.0,
+        "tail_oracle_regret": 126942.66832941223,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 68442.46791731873,
+        "mean_oracle_regret": 39188.85070624349,
+        "parameter_value": 0.1,
+        "tail_oracle_regret": 101799.29119865064,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 58231.369079286604,
+        "mean_oracle_regret": 28977.75186821136,
+        "parameter_value": 0.2,
+        "tail_oracle_regret": 76617.36897410917,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 49174.269697225966,
+        "mean_oracle_regret": 19920.65248615072,
+        "parameter_value": 0.3,
+        "tail_oracle_regret": 51244.27246607667,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 44260.237476525625,
+        "mean_oracle_regret": 15006.620265450372,
+        "parameter_value": 0.4,
+        "tail_oracle_regret": 25818.619731808147,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 42765.58435706279,
+        "mean_oracle_regret": 13511.967145987544,
+        "parameter_value": 0.5,
+        "tail_oracle_regret": 25259.375874900335,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 45809.080707394365,
+        "mean_oracle_regret": 16555.46349631912,
+        "parameter_value": 0.6,
+        "tail_oracle_regret": 29823.121101933702,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 49600.63861963735,
+        "mean_oracle_regret": 20347.021408562105,
+        "parameter_value": 0.7,
+        "tail_oracle_regret": 34615.736842424325,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 53636.302414661244,
+        "mean_oracle_regret": 24382.685203585996,
+        "parameter_value": 0.8,
+        "tail_oracle_regret": 39736.62821122898,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 57988.94649680774,
+        "mean_oracle_regret": 28735.32928573249,
+        "parameter_value": 0.9,
+        "tail_oracle_regret": 45604.99927030763,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 62560.40914849645,
+        "mean_oracle_regret": 33306.7919374212,
+        "parameter_value": 1.0,
+        "tail_oracle_regret": 51642.41625306061,
+        "violation_rate": 0.0
+      }
+    ],
+    "validation_raw_lambda_curve": [
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 78964.02171334757,
+        "mean_oracle_regret": 49710.404502272315,
+        "parameter_value": 0.0,
+        "tail_oracle_regret": 126942.66832941223,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 71529.6000290138,
+        "mean_oracle_regret": 42275.98281793856,
+        "parameter_value": 0.1,
+        "tail_oracle_regret": 109180.28881923194,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 64106.63062344185,
+        "mean_oracle_regret": 34853.013412366614,
+        "parameter_value": 0.2,
+        "tail_oracle_regret": 91417.90930905171,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 57132.06650844178,
+        "mean_oracle_regret": 27878.449297366533,
+        "parameter_value": 0.3,
+        "tail_oracle_regret": 73590.77635838142,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 50739.24132350858,
+        "mean_oracle_regret": 21485.624112433332,
+        "parameter_value": 0.4,
+        "tail_oracle_regret": 55665.14700289356,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 46180.96152596805,
+        "mean_oracle_regret": 16927.3443148928,
+        "parameter_value": 0.5,
+        "tail_oracle_regret": 37739.51764740569,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 43365.98448517247,
+        "mean_oracle_regret": 14112.367274097225,
+        "parameter_value": 0.6,
+        "tail_oracle_regret": 23609.723629069835,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 42747.9188146031,
+        "mean_oracle_regret": 13494.301603527856,
+        "parameter_value": 0.7,
+        "tail_oracle_regret": 25195.733756621565,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 44687.4203721646,
+        "mean_oracle_regret": 15433.803161089347,
+        "parameter_value": 0.8,
+        "tail_oracle_regret": 28403.672197263946,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 47304.021655896424,
+        "mean_oracle_regret": 18050.404444821186,
+        "parameter_value": 0.9,
+        "tail_oracle_regret": 31775.881917473358,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 50074.81568400177,
+        "mean_oracle_regret": 20821.198472926524,
+        "parameter_value": 1.0,
+        "tail_oracle_regret": 35188.40348084421,
+        "violation_rate": 0.0
+      }
+    ],
+    "validation_reserve_curve": [
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 78964.02171334757,
+        "mean_oracle_regret": 49710.404502272315,
+        "parameter_value": 0.0,
+        "tail_oracle_regret": 126942.66832941223,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 66156.57757716892,
+        "mean_oracle_regret": 36902.96036609367,
+        "parameter_value": 0.05,
+        "tail_oracle_regret": 95775.92303974263,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 54483.22173979926,
+        "mean_oracle_regret": 25229.604528724012,
+        "parameter_value": 0.1,
+        "tail_oracle_regret": 64401.946078747744,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 45144.49398869247,
+        "mean_oracle_regret": 15890.876777617217,
+        "parameter_value": 0.15,
+        "tail_oracle_regret": 32842.79449236761,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 41568.09831853418,
+        "mean_oracle_regret": 12314.48110745894,
+        "parameter_value": 0.2,
+        "tail_oracle_regret": 23527.676684894162,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 44799.9374392183,
+        "mean_oracle_regret": 15546.320228143051,
+        "parameter_value": 0.25,
+        "tail_oracle_regret": 28263.69163253584,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 48891.762536406575,
+        "mean_oracle_regret": 19638.145325331334,
+        "parameter_value": 0.3,
+        "tail_oracle_regret": 33377.05956160249,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 53186.37913231456,
+        "mean_oracle_regret": 23932.761921239322,
+        "parameter_value": 0.35,
+        "tail_oracle_regret": 38875.86436173613,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 57926.937390996194,
+        "mean_oracle_regret": 28673.320179920946,
+        "parameter_value": 0.4,
+        "tail_oracle_regret": 45196.22482760073,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 62993.63694626399,
+        "mean_oracle_regret": 33740.01973518875,
+        "parameter_value": 0.45,
+        "tail_oracle_regret": 51821.60843558472,
+        "violation_rate": 0.0
+      },
+      {
+        "feasible_under_risk_target": true,
+        "mean_emergency_balance_mw": 0.0,
+        "mean_operational_cost": 68432.24917277764,
+        "mean_oracle_regret": 39178.63196170239,
+        "parameter_value": 0.5,
+        "tail_oracle_regret": 58702.43991554207,
+        "violation_rate": 0.0
+      }
+    ]
+  },
+  "selectors": {
+    "critical_line_ids": [
+      "A34",
+      "A27",
+      "C29",
+      "A30",
+      "A28"
+    ],
+    "load_bias_buses": [
+      "318",
+      "315",
+      "218",
+      "115",
+      "215"
+    ]
+  },
+  "shifted_conditions": [
+    {
+      "condition_name": "system_load_stress_medium",
+      "family": "system_load_stress",
+      "policy_results": [
+        {
+          "mean_conservatism_mw": 0.0,
+          "mean_emergency_balance_mw": 53.051357009877584,
+          "mean_operational_cost": 97351.47425223951,
+          "mean_oracle_regret": 26265.508111461648,
+          "mean_redispatch_cost": 27516.785229182366,
+          "mean_schedule_cost": 16783.33201317955,
+          "policy_name": "point dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 129462.88294522585,
+          "violation_rate": 0.19791666666666666
+        },
+        {
+          "mean_conservatism_mw": 605.4337391313887,
+          "mean_emergency_balance_mw": 53.051357009877584,
+          "mean_operational_cost": 86289.82093208806,
+          "mean_oracle_regret": 15203.854791310188,
+          "mean_redispatch_cost": 5410.41605539297,
+          "mean_schedule_cost": 27828.04786681748,
+          "policy_name": "fixed reserve factor",
+          "record_count": 96,
+          "tail_oracle_regret": 31066.010623913688,
+          "violation_rate": 0.19791666666666666
+        },
+        {
+          "mean_conservatism_mw": -1.1605531350748302e-13,
+          "mean_emergency_balance_mw": 52.531106072813635,
+          "mean_operational_cost": 97469.93041141075,
+          "mean_oracle_regret": 26383.9642706329,
+          "mean_redispatch_cost": 27422.431454327005,
+          "mean_schedule_cost": 17516.392884270103,
+          "policy_name": "robust dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 129462.88294522585,
+          "violation_rate": 0.19791666666666666
+        },
+        {
+          "mean_conservatism_mw": 1046.3897769118084,
+          "mean_emergency_balance_mw": 44.26897041326629,
+          "mean_operational_cost": 86015.28439722925,
+          "mean_oracle_regret": 18323.244139150578,
+          "mean_redispatch_cost": 3907.8414428453216,
+          "mean_schedule_cost": 37838.472541117626,
+          "policy_name": "uncalibrated upper-quantile dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 39376.99836517078,
+          "violation_rate": 0.1875
+        },
+        {
+          "mean_conservatism_mw": 732.4728438382659,
+          "mean_emergency_balance_mw": 49.45211296169222,
+          "mean_operational_cost": 83468.62415424515,
+          "mean_oracle_regret": 13760.43716515463,
+          "mean_redispatch_cost": 3442.311220891675,
+          "mean_schedule_cost": 30574.19997166125,
+          "policy_name": "uncalibrated risk-budgeted dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 24791.253691408067,
+          "violation_rate": 0.1875
+        },
+        {
+          "mean_conservatism_mw": 1481.207671054883,
+          "mean_emergency_balance_mw": 44.246939724577736,
+          "mean_operational_cost": 99220.09998083935,
+          "mean_oracle_regret": 29422.299925186377,
+          "mean_redispatch_cost": 7784.238784210513,
+          "mean_schedule_cost": 47188.9214720511,
+          "policy_name": "conformal upper-bound dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 56264.45496606915,
+          "violation_rate": 0.1875
+        },
+        {
+          "mean_conservatism_mw": 740.6038355274414,
+          "mean_emergency_balance_mw": 52.355999837818736,
+          "mean_operational_cost": 86903.2256395677,
+          "mean_oracle_regret": 15817.259498789848,
+          "mean_redispatch_cost": 4015.2002982201698,
+          "mean_schedule_cost": 30532.02550352879,
+          "policy_name": "conformal risk-budgeted dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 25458.90329684884,
+          "violation_rate": 0.19791666666666666
+        }
+      ],
+      "severity": "medium"
+    },
+    {
+      "condition_name": "system_load_stress_high",
+      "family": "system_load_stress",
+      "policy_results": [
+        {
+          "mean_conservatism_mw": 0.0,
+          "mean_emergency_balance_mw": 75.10070598624678,
+          "mean_operational_cost": 154321.3263464707,
+          "mean_oracle_regret": 54513.06813166051,
+          "mean_redispatch_cost": 62437.2883470444,
+          "mean_schedule_cost": 16783.33201317955,
+          "policy_name": "point dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 184416.4311899529,
+          "violation_rate": 0.25
+        },
+        {
+          "mean_conservatism_mw": 605.4337391313887,
+          "mean_emergency_balance_mw": 75.1007059862468,
+          "mean_operational_cost": 115434.63492479443,
+          "mean_oracle_regret": 15626.376709984239,
+          "mean_redispatch_cost": 12505.881071730162,
+          "mean_schedule_cost": 27828.04786681748,
+          "policy_name": "fixed reserve factor",
+          "record_count": 96,
+          "tail_oracle_regret": 78240.86765603238,
+          "violation_rate": 0.25
+        },
+        {
+          "mean_conservatism_mw": -1.1605531350748302e-13,
+          "mean_emergency_balance_mw": 74.58045504918282,
+          "mean_operational_cost": 153862.56083949123,
+          "mean_oracle_regret": 54356.387290859384,
+          "mean_redispatch_cost": 61765.71290603831,
+          "mean_schedule_cost": 17516.392884270103,
+          "policy_name": "robust dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 184416.4311899529,
+          "violation_rate": 0.25
+        },
+        {
+          "mean_conservatism_mw": 1046.3897769118084,
+          "mean_emergency_balance_mw": 66.74835721137883,
+          "mean_operational_cost": 109053.79256866027,
+          "mean_oracle_regret": 14261.811220989446,
+          "mean_redispatch_cost": 4466.962816163811,
+          "mean_schedule_cost": 37838.472541117626,
+          "policy_name": "uncalibrated upper-quantile dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 32715.180007399947,
+          "violation_rate": 0.25
+        },
+        {
+          "mean_conservatism_mw": 732.4728438382659,
+          "mean_emergency_balance_mw": 73.39600559753706,
+          "mean_operational_cost": 111679.16437399508,
+          "mean_oracle_regret": 13061.88260295665,
+          "mean_redispatch_cost": 7708.958804796787,
+          "mean_schedule_cost": 30574.19997166125,
+          "policy_name": "uncalibrated risk-budgeted dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 57917.25751865105,
+          "violation_rate": 0.25
+        },
+        {
+          "mean_conservatism_mw": 1481.207671054883,
+          "mean_emergency_balance_mw": 66.50209860483801,
+          "mean_operational_cost": 120097.85115001047,
+          "mean_oracle_regret": 23629.271510596842,
+          "mean_redispatch_cost": 6406.83107312134,
+          "mean_schedule_cost": 47188.9214720511,
+          "policy_name": "conformal upper-bound dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 49190.11721110049,
+          "violation_rate": 0.25
+        },
+        {
+          "mean_conservatism_mw": 740.6038355274414,
+          "mean_emergency_balance_mw": 75.47885529384173,
+          "mean_operational_cost": 114965.40611401142,
+          "mean_oracle_regret": 15159.351171441313,
+          "mean_redispatch_cost": 8954.525316640904,
+          "mean_schedule_cost": 30532.02550352879,
+          "policy_name": "conformal risk-budgeted dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 56476.695624830216,
+          "violation_rate": 0.25
+        }
+      ],
+      "severity": "high"
+    },
+    {
+      "condition_name": "load_bias_medium",
+      "family": "load_bias",
+      "policy_results": [
+        {
+          "mean_conservatism_mw": 0.0,
+          "mean_emergency_balance_mw": 28.86886634712343,
+          "mean_operational_cost": 56176.62633051279,
+          "mean_oracle_regret": 12196.10415260434,
+          "mean_redispatch_cost": 10524.427970209816,
+          "mean_schedule_cost": 16783.33201317955,
+          "policy_name": "point dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 86191.87878541969,
+          "violation_rate": 0.15625
+        },
+        {
+          "mean_conservatism_mw": 605.4337391313887,
+          "mean_emergency_balance_mw": 28.86886634712343,
+          "mean_operational_cost": 59204.515804807226,
+          "mean_oracle_regret": 15223.993626898773,
+          "mean_redispatch_cost": 2507.601590866317,
+          "mean_schedule_cost": 27828.04786681748,
+          "policy_name": "fixed reserve factor",
+          "record_count": 96,
+          "tail_oracle_regret": 22958.627272268473,
+          "violation_rate": 0.15625
+        },
+        {
+          "mean_conservatism_mw": -1.1605531350748302e-13,
+          "mean_emergency_balance_mw": 28.365282454950744,
+          "mean_operational_cost": 56838.059807823076,
+          "mean_oracle_regret": 12857.537629914625,
+          "mean_redispatch_cost": 10956.38446860223,
+          "mean_schedule_cost": 17516.392884270103,
+          "policy_name": "robust dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 86191.87878541969,
+          "violation_rate": 0.15625
+        },
+        {
+          "mean_conservatism_mw": 1046.3897769118084,
+          "mean_emergency_balance_mw": 22.1675735293873,
+          "mean_operational_cost": 64175.01916261056,
+          "mean_oracle_regret": 21898.12863685824,
+          "mean_redispatch_cost": 4168.973092105626,
+          "mean_schedule_cost": 37838.472541117626,
+          "policy_name": "uncalibrated upper-quantile dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 41139.3786488709,
+          "violation_rate": 0.14583333333333334
+        },
+        {
+          "mean_conservatism_mw": 732.4728438382659,
+          "mean_emergency_balance_mw": 25.96259032761129,
+          "mean_operational_cost": 59006.60321167053,
+          "mean_oracle_regret": 16091.045064936057,
+          "mean_redispatch_cost": 2469.8129123979784,
+          "mean_schedule_cost": 30574.19997166125,
+          "policy_name": "uncalibrated risk-budgeted dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 24656.081647422732,
+          "violation_rate": 0.14583333333333334
+        },
+        {
+          "mean_conservatism_mw": 1481.207671054883,
+          "mean_emergency_balance_mw": 22.167573529387308,
+          "mean_operational_cost": 78294.3430444954,
+          "mean_oracle_regret": 34363.08496509224,
+          "mean_redispatch_cost": 8937.848043056985,
+          "mean_schedule_cost": 47188.9214720511,
+          "policy_name": "conformal upper-bound dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 58416.56881451416,
+          "violation_rate": 0.14583333333333334
+        },
+        {
+          "mean_conservatism_mw": 740.6038355274414,
+          "mean_emergency_balance_mw": 28.279227027036708,
+          "mean_operational_cost": 61713.30016292641,
+          "mean_oracle_regret": 17732.77798501796,
+          "mean_redispatch_cost": 2902.047632360916,
+          "mean_schedule_cost": 30532.02550352879,
+          "policy_name": "conformal risk-budgeted dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 26939.384950203974,
+          "violation_rate": 0.15625
+        }
+      ],
+      "severity": "medium"
+    },
+    {
+      "condition_name": "load_bias_high",
+      "family": "load_bias",
+      "policy_results": [
+        {
+          "mean_conservatism_mw": 0.0,
+          "mean_emergency_balance_mw": 23.503794226901018,
+          "mean_operational_cost": 53105.452033385336,
+          "mean_oracle_regret": 14482.399664905548,
+          "mean_redispatch_cost": 12818.32579330477,
+          "mean_schedule_cost": 16783.33201317955,
+          "policy_name": "point dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 96741.25360174605,
+          "violation_rate": 0.14583333333333334
+        },
+        {
+          "mean_conservatism_mw": 605.4337391313887,
+          "mean_emergency_balance_mw": 23.503794226901018,
+          "mean_operational_cost": 53984.74743884468,
+          "mean_oracle_regret": 15361.695070364889,
+          "mean_redispatch_cost": 2652.905345126179,
+          "mean_schedule_cost": 27828.04786681748,
+          "policy_name": "fixed reserve factor",
+          "record_count": 96,
+          "tail_oracle_regret": 23646.22767506122,
+          "violation_rate": 0.14583333333333334
+        },
+        {
+          "mean_conservatism_mw": -1.1605531350748302e-13,
+          "mean_emergency_balance_mw": 22.985056413471153,
+          "mean_operational_cost": 53696.2310594263,
+          "mean_oracle_regret": 15073.17869094652,
+          "mean_redispatch_cost": 13194.78176168505,
+          "mean_schedule_cost": 17516.392884270103,
+          "policy_name": "robust dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 96741.25360174605,
+          "violation_rate": 0.14583333333333334
+        },
+        {
+          "mean_conservatism_mw": 1046.3897769118084,
+          "mean_emergency_balance_mw": 17.957622245366213,
+          "mean_operational_cost": 59577.2864487021,
+          "mean_oracle_regret": 22233.935481692064,
+          "mean_redispatch_cost": 3781.1916622182544,
+          "mean_schedule_cost": 37838.472541117626,
+          "policy_name": "uncalibrated upper-quantile dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 40017.5063701206,
+          "violation_rate": 0.11458333333333333
+        },
+        {
+          "mean_conservatism_mw": 732.4728438382659,
+          "mean_emergency_balance_mw": 21.77147594280832,
+          "mean_operational_cost": 54720.817598401605,
+          "mean_oracle_regret": 16175.252763642371,
+          "mean_redispatch_cost": 2375.1416839320354,
+          "mean_schedule_cost": 30574.19997166125,
+          "policy_name": "uncalibrated risk-budgeted dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 24995.611416996366,
+          "violation_rate": 0.11458333333333333
+        },
+        {
+          "mean_conservatism_mw": 1481.207671054883,
+          "mean_emergency_balance_mw": 17.95762224536621,
+          "mean_operational_cost": 73404.78825207942,
+          "mean_oracle_regret": 34781.735883599635,
+          "mean_redispatch_cost": 8258.244534662112,
+          "mean_schedule_cost": 47188.9214720511,
+          "policy_name": "conformal upper-bound dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 57203.91223684492,
+          "violation_rate": 0.11458333333333333
+        },
+        {
+          "mean_conservatism_mw": 740.6038355274414,
+          "mean_emergency_balance_mw": 23.010455824001784,
+          "mean_operational_cost": 56288.202154074235,
+          "mean_oracle_regret": 17665.149785594447,
+          "mean_redispatch_cost": 2745.7208265436548,
+          "mean_schedule_cost": 30532.02550352879,
+          "policy_name": "conformal risk-budgeted dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 26869.88242159198,
+          "violation_rate": 0.14583333333333334
+        }
+      ],
+      "severity": "high"
+    },
+    {
+      "condition_name": "topology_derate_medium",
+      "family": "topology_derate",
+      "policy_results": [
+        {
+          "mean_conservatism_mw": 0.0,
+          "mean_emergency_balance_mw": 38.75561944565383,
+          "mean_operational_cost": 65392.84485210376,
+          "mean_oracle_regret": 11115.560770290404,
+          "mean_redispatch_cost": 9853.893393270364,
+          "mean_schedule_cost": 16783.33201317955,
+          "policy_name": "point dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 75714.32478063345,
+          "violation_rate": 0.17708333333333334
+        },
+        {
+          "mean_conservatism_mw": 605.4337391313887,
+          "mean_emergency_balance_mw": 38.75561944565383,
+          "mean_operational_cost": 70284.82431960154,
+          "mean_oracle_regret": 16007.540237788198,
+          "mean_redispatch_cost": 3701.1570071302267,
+          "mean_schedule_cost": 27828.04786681748,
+          "policy_name": "fixed reserve factor",
+          "record_count": 96,
+          "tail_oracle_regret": 23710.077566454762,
+          "violation_rate": 0.17708333333333334
+        },
+        {
+          "mean_conservatism_mw": -2.3684757858670005e-15,
+          "mean_emergency_balance_mw": 36.46418705644093,
+          "mean_operational_cost": 63728.289976077016,
+          "mean_oracle_regret": 9728.736158174079,
+          "mean_redispatch_cost": 7146.74857632376,
+          "mean_schedule_cost": 20117.354343312323,
+          "policy_name": "robust dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 54996.83557563978,
+          "violation_rate": 0.17708333333333334
+        },
+        {
+          "mean_conservatism_mw": 1046.3897769118084,
+          "mean_emergency_balance_mw": 34.18061556715606,
+          "mean_operational_cost": 76474.59466528923,
+          "mean_oracle_regret": 22497.73042412182,
+          "mean_redispatch_cost": 4455.506557015548,
+          "mean_schedule_cost": 37838.472541117626,
+          "policy_name": "uncalibrated upper-quantile dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 42287.42145389976,
+          "violation_rate": 0.16666666666666666
+        },
+        {
+          "mean_conservatism_mw": 732.4728438382659,
+          "mean_emergency_balance_mw": 36.376070163332564,
+          "mean_operational_cost": 70863.91722793633,
+          "mean_oracle_regret": 16610.100351416088,
+          "mean_redispatch_cost": 3913.647092942502,
+          "mean_schedule_cost": 30574.19997166125,
+          "policy_name": "uncalibrated risk-budgeted dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 25502.926152561136,
+          "violation_rate": 0.16666666666666666
+        },
+        {
+          "mean_conservatism_mw": 1481.207671054883,
+          "mean_emergency_balance_mw": 34.18061556715607,
+          "mean_operational_cost": 90927.04069055182,
+          "mean_oracle_regret": 36649.756608738484,
+          "mean_redispatch_cost": 9549.878260641808,
+          "mean_schedule_cost": 47196.546862753945,
+          "policy_name": "conformal upper-bound dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 59666.56242340201,
+          "violation_rate": 0.16666666666666666
+        },
+        {
+          "mean_conservatism_mw": 740.6038355274414,
+          "mean_emergency_balance_mw": 38.32307697309949,
+          "mean_operational_cost": 73040.96470575182,
+          "mean_oracle_regret": 18763.68062393847,
+          "mean_redispatch_cost": 4185.862229123532,
+          "mean_schedule_cost": 30532.02550352879,
+          "policy_name": "conformal risk-budgeted dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 26812.628709699253,
+          "violation_rate": 0.17708333333333334
+        }
+      ],
+      "severity": "medium"
+    },
+    {
+      "condition_name": "topology_derate_high",
+      "family": "topology_derate",
+      "policy_results": [
+        {
+          "mean_conservatism_mw": 0.0,
+          "mean_emergency_balance_mw": 50.34502836201259,
+          "mean_operational_cost": 80797.38306286557,
+          "mean_oracle_regret": 12073.523383814565,
+          "mean_redispatch_cost": 13669.022687673425,
+          "mean_schedule_cost": 16783.33201317955,
+          "policy_name": "point dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 75714.32478063345,
+          "violation_rate": 0.21875
+        },
+        {
+          "mean_conservatism_mw": 605.4337391313887,
+          "mean_emergency_balance_mw": 50.19881020008078,
+          "mean_operational_cost": 85777.15304714501,
+          "mean_oracle_regret": 17053.293368094,
+          "mean_redispatch_cost": 7744.572408706757,
+          "mean_schedule_cost": 27833.770438357464,
+          "policy_name": "fixed reserve factor",
+          "record_count": 96,
+          "tail_oracle_regret": 25956.842274514227,
+          "violation_rate": 0.20833333333333334
+        },
+        {
+          "mean_conservatism_mw": -3.789561257387201e-14,
+          "mean_emergency_balance_mw": 46.425604289397164,
+          "mean_operational_cost": 74707.84533951305,
+          "mean_oracle_regret": 10323.6861875179,
+          "mean_redispatch_cost": 5535.619491749814,
+          "mean_schedule_cost": 22746.62155836607,
+          "policy_name": "robust dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 40735.783815432005,
+          "violation_rate": 0.19791666666666666
+        },
+        {
+          "mean_conservatism_mw": 1046.3897769118084,
+          "mean_emergency_balance_mw": 48.41589535366069,
+          "mean_operational_cost": 90438.62291730619,
+          "mean_oracle_regret": 22168.95030925451,
+          "mean_redispatch_cost": 4184.255022527867,
+          "mean_schedule_cost": 37838.472541117626,
+          "policy_name": "uncalibrated upper-quantile dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 38200.35252667898,
+          "violation_rate": 0.20833333333333334
+        },
+        {
+          "mean_conservatism_mw": 732.4728438382659,
+          "mean_emergency_balance_mw": 47.34594185584579,
+          "mean_operational_cost": 84493.96566746535,
+          "mean_oracle_regret": 15992.240613363238,
+          "mean_redispatch_cost": 6573.8238399583,
+          "mean_schedule_cost": 30574.19997166125,
+          "policy_name": "uncalibrated risk-budgeted dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 25008.14751287969,
+          "violation_rate": 0.19791666666666666
+        },
+        {
+          "mean_conservatism_mw": 1481.207671054883,
+          "mean_emergency_balance_mw": 48.22507274983878,
+          "mean_operational_cost": 104848.11527508283,
+          "mean_oracle_regret": 36124.25559603182,
+          "mean_redispatch_cost": 9293.360064998238,
+          "mean_schedule_cost": 47329.682460245815,
+          "policy_name": "conformal upper-bound dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 55406.013159703696,
+          "violation_rate": 0.19791666666666666
+        },
+        {
+          "mean_conservatism_mw": 740.6038355274414,
+          "mean_emergency_balance_mw": 49.662046009128595,
+          "mean_operational_cost": 87250.10982213069,
+          "mean_oracle_regret": 18619.05638870494,
+          "mean_redispatch_cost": 7056.0383094733215,
+          "mean_schedule_cost": 30532.02550352879,
+          "policy_name": "conformal risk-budgeted dispatch",
+          "record_count": 96,
+          "tail_oracle_regret": 26920.448665146603,
+          "violation_rate": 0.20833333333333334
+        }
+      ],
+      "severity": "high"
+    }
+  ],
+  "split_summary": {
+    "calibration": 204,
+    "test": 96,
+    "train": 614,
+    "validation": 96
+  }
+}

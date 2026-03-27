@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+paper/
+experiments/
+research-log.md
+research-plan.md
+scripts/build_manuscript.py
+
+.DS_Store

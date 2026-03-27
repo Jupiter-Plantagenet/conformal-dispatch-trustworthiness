@@ -1,0 +1,22 @@
+condition_name,policy_name,violation_rate,mean_operational_cost,mean_oracle_regret
+system_load_stress_high,point dispatch,0.25,154321.3263464707,54513.06813166051
+system_load_stress_high,fixed reserve factor,0.25,115434.63492479443,15626.376709984239
+system_load_stress_high,robust dispatch,0.25,153862.56083949123,54356.387290859384
+system_load_stress_high,uncalibrated upper-quantile dispatch,0.25,109053.79256866027,14261.811220989446
+system_load_stress_high,uncalibrated risk-budgeted dispatch,0.25,111679.16437399508,13061.88260295665
+system_load_stress_high,conformal upper-bound dispatch,0.25,120097.85115001047,23629.271510596842
+system_load_stress_high,conformal risk-budgeted dispatch,0.25,114965.40611401142,15159.351171441313
+load_bias_high,point dispatch,0.14583333333333334,53105.452033385336,14482.399664905548
+load_bias_high,fixed reserve factor,0.14583333333333334,53984.74743884468,15361.695070364889
+load_bias_high,robust dispatch,0.14583333333333334,53696.2310594263,15073.17869094652
+load_bias_high,uncalibrated upper-quantile dispatch,0.11458333333333333,59577.2864487021,22233.935481692064
+load_bias_high,uncalibrated risk-budgeted dispatch,0.11458333333333333,54720.817598401605,16175.252763642371
+load_bias_high,conformal upper-bound dispatch,0.11458333333333333,73404.78825207942,34781.735883599635
+load_bias_high,conformal risk-budgeted dispatch,0.14583333333333334,56288.202154074235,17665.149785594447
+topology_derate_high,point dispatch,0.21875,80797.38306286557,12073.523383814565
+topology_derate_high,fixed reserve factor,0.20833333333333334,85777.15304714501,17053.293368094
+topology_derate_high,robust dispatch,0.19791666666666666,74707.84533951305,10323.6861875179
+topology_derate_high,uncalibrated upper-quantile dispatch,0.20833333333333334,90438.62291730619,22168.95030925451
+topology_derate_high,uncalibrated risk-budgeted dispatch,0.19791666666666666,84493.96566746535,15992.240613363238
+topology_derate_high,conformal upper-bound dispatch,0.19791666666666666,104848.11527508283,36124.25559603182
+topology_derate_high,conformal risk-budgeted dispatch,0.20833333333333334,87250.10982213069,18619.05638870494

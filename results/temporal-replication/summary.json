@@ -1,0 +1,115 @@
+{
+  "aggregate_results": [],
+  "config": {
+    "emergency_penalty_per_mw": 1000.0,
+    "lambda_grid": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "max_records": 2048,
+    "max_replications": null,
+    "miscoverage_alpha": 0.1,
+    "operational_risk_alpha": 0.05,
+    "output_path": "C:\\Users\\user\\CascadeProjects\\Operation Arctic Sun\\trustworthy-dispatch-under-shift\\next-paper\\results\\temporal-replication\\summary.json",
+    "processed_root": "C:\\Users\\user\\CascadeProjects\\Operation Arctic Sun\\trustworthy-dispatch-under-shift\\archive\\2026-03-24\\data\\rts-gmlc\\processed",
+    "reserve_factor_grid": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5
+    ],
+    "robust_scenario_count": 8,
+    "run_label": "replication1",
+    "split_fractions": {
+      "calibration": 0.2,
+      "train": 0.6,
+      "validation": 0.1
+    },
+    "test_window_size": 64,
+    "validation_window_size": 64
+  },
+  "dataset_summary": {
+    "bus_count": 73,
+    "feature_keys": [
+      "total_load_lag_1",
+      "regional_load_da_1",
+      "regional_load_da_2",
+      "regional_load_da_3",
+      "total_wind_da",
+      "total_pv_da",
+      "total_rtpv_da",
+      "renewable_da_total"
+    ],
+    "generator_count": 94,
+    "line_count": 120,
+    "snapshot_record_count": 2048,
+    "source": "GridMod/RTS-GMLC"
+  },
+  "replication_count": 3,
+  "split_summary": {
+    "calibration": 409,
+    "heldout": 411,
+    "train": 1228
+  },
+  "successful_replications": 0,
+  "window_results": [
+    {
+      "failure_reason": "no validation lambda satisfied the operational risk target",
+      "policy_results": [],
+      "selected_lambda": null,
+      "selected_raw_lambda": null,
+      "selected_reserve_factor": null,
+      "selection_succeeded": false,
+      "test_end_record_id": "20200107_p037",
+      "test_start_record_id": "20200106_p262",
+      "upper_coverage": NaN,
+      "validation_end_record_id": "20200106_p261",
+      "validation_start_record_id": "20200106_p198",
+      "window_index": 1
+    },
+    {
+      "failure_reason": "no validation lambda satisfied the operational risk target",
+      "policy_results": [],
+      "selected_lambda": null,
+      "selected_raw_lambda": null,
+      "selected_reserve_factor": null,
+      "selection_succeeded": false,
+      "test_end_record_id": "20200107_p165",
+      "test_start_record_id": "20200107_p102",
+      "upper_coverage": NaN,
+      "validation_end_record_id": "20200107_p101",
+      "validation_start_record_id": "20200107_p038",
+      "window_index": 2
+    },
+    {
+      "failure_reason": "no validation lambda satisfied the operational risk target",
+      "policy_results": [],
+      "selected_lambda": null,
+      "selected_raw_lambda": null,
+      "selected_reserve_factor": null,
+      "selection_succeeded": false,
+      "test_end_record_id": "20200108_p005",
+      "test_start_record_id": "20200107_p230",
+      "upper_coverage": NaN,
+      "validation_end_record_id": "20200107_p229",
+      "validation_start_record_id": "20200107_p166",
+      "window_index": 3
+    }
+  ]
+}
